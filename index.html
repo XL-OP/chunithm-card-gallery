@@ -7,12 +7,16 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar filters-collapsed">
     <div class="brand">
       <h1>比赛曲库</h1>
       <span id="resultCount">0 / 488</span>
+      <button id="filterToggle" class="filter-toggle" type="button" aria-controls="filterPanel" aria-expanded="false">
+        <span>筛选</span>
+        <span class="filter-toggle-icon" aria-hidden="true">⌄</span>
+      </button>
     </div>
-    <div class="tools">
+    <div class="tools" id="filterPanel">
       <label class="search">
         <span>搜索</span>
         <input id="searchInput" type="search" placeholder="歌曲标题" autocomplete="off">

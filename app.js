@@ -1,5 +1,6 @@
 const LEVELS = ["13+及以下", "14-14+", "15及以上"];
 const DIFFICULTIES = ["EXPERT", "MASTER", "ULTIMA"];
+const MOBILE_FILTER_MEDIA = "(max-width: 860px)";
 
 const state = {
   level: "全部",
@@ -10,7 +11,10 @@ const state = {
 let cards = [];
 
 const gallery = document.querySelector("#gallery");
+const topbar = document.querySelector(".topbar");
 const resultCount = document.querySelector("#resultCount");
+const filterToggle = document.querySelector("#filterToggle");
+const filterPanel = document.querySelector("#filterPanel");
 const searchInput = document.querySelector("#searchInput");
 const clearSearch = document.querySelector("#clearSearch");
 const levelFilters = document.querySelector("#levelFilters");
@@ -19,6 +23,19 @@ const modal = document.querySelector("#modal");
 const modalImage = document.querySelector("#modalImage");
 const modalCaption = document.querySelector("#modalCaption");
 const modalClose = document.querySelector(".modal-close");
+const mobileFilterQuery = window.matchMedia(MOBILE_FILTER_MEDIA);
+
+function setFiltersCollapsed(collapsed) {
+  const next = mobileFilterQuery.matches ? collapsed : false;
+  topbar.classList.toggle("filters-collapsed", next);
+  filterToggle.setAttribute("aria-expanded", String(!next));
+  filterPanel.setAttribute("aria-hidden", String(next));
+  filterToggle.querySelector("span").textContent = next ? "筛选" : "收起";
+}
+
+function syncFilterPanelForViewport() {
+  setFiltersCollapsed(mobileFilterQuery.matches);
+}
 
 function makeLevelFilters() {
   ["全部", ...LEVELS].forEach(level => {
@@ -155,6 +172,10 @@ clearSearch.addEventListener("click", () => {
   searchInput.focus();
   render();
 });
+filterToggle.addEventListener("click", () => {
+  setFiltersCollapsed(!topbar.classList.contains("filters-collapsed"));
+});
+mobileFilterQuery.addEventListener("change", syncFilterPanelForViewport);
 
 modal.addEventListener("click", event => {
   if (event.target === modal) closeModal();
@@ -166,6 +187,7 @@ document.addEventListener("keydown", event => {
 
 makeLevelFilters();
 makeDifficultyFilters();
+syncFilterPanelForViewport();
 
 cards = window.CARD_DATA || [];
 render();
